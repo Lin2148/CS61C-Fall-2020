@@ -22,9 +22,18 @@ class TestAbs(TestCase):
         t.check_scalar("a0", 1)
         t.execute()
 
+    def test_minus_one(self):
+        t = AssemblyTest(self, "abs.s")
+        t.input_scalar("a0", -1)
+        t.call("abs")
+        t.check_scalar("a0", 1)
+        t.execute()
+        
     @classmethod
     def tearDownClass(cls):
         print_coverage("abs.s", verbose=False)
+    
+
 
 
 class TestRelu(TestCase):
@@ -43,6 +52,19 @@ class TestRelu(TestCase):
         # generate the `assembly/TestRelu_test_simple.s` file and run it through venus
         t.execute()
 
+    def test_empty(self):
+        t = AssemblyTest(self, "relu.s")
+        # create an empty array in the data section
+        array0 = t.array([])
+        # load address of `array0` into register a0
+        t.input_array("a0", array0)
+        # set a1 to the length of our array
+        t.input_scalar("a1", 0)
+        # call the relu function
+        t.call("relu")
+        # check relu ends with code 78
+        t.execute(code=78)
+
     @classmethod
     def tearDownClass(cls):
         print_coverage("relu.s", verbose=False)
@@ -52,18 +74,37 @@ class TestArgmax(TestCase):
     def test_simple(self):
         t = AssemblyTest(self, "argmax.s")
         # create an array in the data section
-        raise NotImplementedError("TODO")
+        array0 = t.array([1, -2, 3, -4, 5, -6, 7, -8])
         # TODO
         # load address of the array into register a0
+        t.input_array("a0", array0)
         # TODO
         # set a1 to the length of the array
+        t.input_scalar("a1", len(array0))
         # TODO
         # call the `argmax` function
+        t.call("argmax")
         # TODO
         # check that the register a0 contains the correct output
-        # TODO
+        t.check_scalar("a0", 6)
+
         # generate the `assembly/TestArgmax_test_simple.s` file and run it through venus
         t.execute()
+
+    def test_empty(self):
+        t = AssemblyTest(self, "argmax.s")
+        # create an empty array in the data section
+        array0 = t.array([])
+        # load address of `array0` into register a0
+        t.input_array("a0", array0)
+        # set a1 to the length of our array
+        t.input_scalar("a1", 0)
+        # call the argmax function
+        t.call("argmax")
+        # check argmax ends with code 77
+        t.execute(code=77)
+
+    
 
     @classmethod
     def tearDownClass(cls):
@@ -74,17 +115,75 @@ class TestDot(TestCase):
     def test_simple(self):
         t = AssemblyTest(self, "dot.s")
         # create arrays in the data section
-        raise NotImplementedError("TODO")
-        # TODO
+        array0 = t.array([1, 2, 3, 4, 5, 6, 7, 8, 9])
+        array1 = t.array([1, 2, 3, 4, 5, 6, 7, 8, 9])
         # load array addresses into argument registers
+        t.input_array("a0", array0)
+        t.input_array("a1", array1)
         # TODO
         # load array attributes into argument registers
-        # TODO
+        # TODO  
+        t.input_scalar("a2", len(array0))
+        # stride for a3 a4
+        t.input_scalar("a3", 1)
+        t.input_scalar("a4", 1)
         # call the `dot` function
         t.call("dot")
         # check the return value
         # TODO
+        t.check_scalar("a0", 285)
         t.execute()
+
+    def test_stride(self):
+        t = AssemblyTest(self, "dot.s")
+        # create arrays in the data section
+        array0 = t.array([1, 2, 3])
+        array1 = t.array([1, 2, 3, 4, 5, 6, 7, 8, 9])
+        # load array addresses into argument registers
+        t.input_array("a0", array0)
+        t.input_array("a1", array1)
+        # load array attributes into argument registers
+        # TODO stride of the vectors
+        t.input_scalar("a2", len(array0))
+        t.input_scalar("a3", 1)
+        t.input_scalar("a4", 2) # set v1 stride to 2
+        # call the `dot` function
+        t.call("dot")
+        # check the return value
+        # TODO
+        t.check_scalar("a0", 22)
+        t.execute()
+
+    def test_empty(self):
+        t = AssemblyTest(self, "dot.s")
+        # create an empty array in the data section
+        array0 = t.array([])
+        # load address of `array0` into register a0
+        t.input_array("a0", array0)
+        t.input_array("a1", array0)
+        # set a1 to the length of our array
+        t.input_scalar("a2", 0)
+        t.input_scalar("a3", 1)
+        t.input_scalar("a4", 1)
+        # call the argmax function
+        t.call("dot")
+        t.execute(code=75)
+
+    def test_empty_stride(self):
+        t = AssemblyTest(self, "dot.s")
+        # create an empty array in the data section
+        array0 = t.array([1, 2, 3, 4, 5, 6, 7, 8, 9])
+        array1 = t.array([1, 2, 3, 4, 5, 6, 7, 8, 9])
+        # load array addresses into argument registers
+        t.input_array("a0", array0)
+        t.input_array("a1", array1)
+        # set a1 to the length of our array
+        t.input_scalar("a2", len(array0))
+        t.input_scalar("a3", 0)
+        t.input_scalar("a4", 0)
+        # call the argmax function
+        t.call("dot")
+        t.execute(code=76)
 
     @classmethod
     def tearDownClass(cls):
@@ -104,17 +203,23 @@ class TestMatmul(TestCase):
         array_out = t.array([0] * len(result))
 
         # load address of input matrices and set their dimensions
-        raise NotImplementedError("TODO")
         # TODO
+        t.input_array("a0", array0)
+        t.input_scalar("a1", m0_rows)
+        t.input_scalar("a2", m0_cols)
+
+        t.input_array("a3", array1)
+        t.input_scalar("a4", m1_rows)
+        t.input_scalar("a5", m1_cols)
         # load address of output array
         # TODO
-
+        t.input_array("a6", array_out)
         # call the matmul function
         t.call("matmul")
 
         # check the content of the output array
         # TODO
-
+        t.check_array(array_out, result)
         # generate the assembly file and run it through venus, we expect the simulation to exit with code `code`
         t.execute(code=code)
 
@@ -125,6 +230,37 @@ class TestMatmul(TestCase):
             [30, 36, 42, 66, 81, 96, 102, 126, 150]
         )
 
+    def test_different_dimensions(self):
+        self.do_matmul(
+            [1, 2, 3, 4, 5, 6], 3, 2,
+            [1, 2], 2, 1,
+            [5, 11, 17]
+        )
+
+    def test_dim_m0_error(self):
+        self.do_matmul(
+            [1, 2, 3, 4, 5, 6, 7, 8, 9], 0, 3,
+            [1, 2, 3, 4, 5, 6, 7, 8, 9], 3, 3,
+            [30, 36, 42, 66, 81, 96, 102, 126, 150],
+            code = 72
+        )
+
+    def test_dim_m1_error(self):
+        self.do_matmul(
+            [1, 2, 3, 4, 5, 6, 7, 8, 9], 3, 3,
+            [1, 2, 3, 4, 5, 6, 7, 8, 9], 0, 3,
+            [30, 36, 42, 66, 81, 96, 102, 126, 150],
+            code = 73
+        )
+
+    def test_mul_dim_error(self):
+        self.do_matmul(
+            [1, 2, 3, 4, 5, 6, 7, 8, 9], 3, 2,
+            [1, 2, 3, 4, 5, 6, 7, 8, 9], 3, 4,
+            [30, 36, 42, 66, 81, 96, 102, 126, 150],
+            code = 74
+        )
+        
     @classmethod
     def tearDownClass(cls):
         print_coverage("matmul.s", verbose=False)
@@ -142,20 +278,37 @@ class TestReadMatrix(TestCase):
         cols = t.array([-1])
 
         # load the addresses to the output parameters into the argument registers
-        raise NotImplementedError("TODO")
         # TODO
-
+        t.input_array("a1", rows)
+        t.input_array("a2", cols)
         # call the read_matrix function
         t.call("read_matrix")
 
         # check the output from the function
         # TODO
+        # follow by test case
+        t.check_array(rows, [3])                       
+        t.check_array(cols, [3])                       
+        t.check_array_pointer("a0", [1, 2, 3, 4, 5, 6, 7, 8, 9])
 
         # generate assembly and run it through venus
         t.execute(fail=fail, code=code)
 
+
     def test_simple(self):
         self.do_read_matrix()
+
+    def test_malloc_error(self):
+        self.do_read_matrix(fail="malloc", code=88)
+
+    def test_open_error(self):
+        self.do_read_matrix(fail="fopen", code=90)
+
+    def test_read_error(self):
+        self.do_read_matrix(fail="fread", code=91)
+
+    def test_close_error(self):
+        self.do_read_matrix(fail="fclose", code=92)
 
     @classmethod
     def tearDownClass(cls):
@@ -170,18 +323,31 @@ class TestWriteMatrix(TestCase):
         # load output file name into a0 register
         t.input_write_filename("a0", outfile)
         # load input array and other arguments
-        raise NotImplementedError("TODO")
         # TODO
+        array = t.array([1, 2, 3, 4, 5, 6, 7, 8, 9])
+        t.input_array("a1", array)
+        t.input_scalar("a2", 3)  # rows
+        t.input_scalar("a3", 3)  # cols
         # call `write_matrix` function
         t.call("write_matrix")
         # generate assembly and run it through venus
         t.execute(fail=fail, code=code)
         # compare the output file against the reference
-        t.check_file_output(outfile, "outputs/test_write_matrix/reference.bin")
+        if not fail:
+            t.check_file_output(outfile, "outputs/test_write_matrix/reference.bin")
 
     def test_simple(self):
         self.do_write_matrix()
+    
+    def test_open_error(self):
+        self.do_write_matrix(fail="fopen", code=93)
 
+    def test_write_error(self):
+       self.do_write_matrix(fail="fwrite", code=94)
+
+    def test_close_error(self):
+       self.do_write_matrix(fail="fclose", code=95)
+        
     @classmethod
     def tearDownClass(cls):
         print_coverage("write_matrix.s", verbose=False)
@@ -205,16 +371,38 @@ class TestClassify(TestCase):
         ref_file = "outputs/test_basic_main/reference0.bin"
         args = ["inputs/simple0/bin/m0.bin", "inputs/simple0/bin/m1.bin",
                 "inputs/simple0/bin/inputs/input0.bin", out_file]
+        t.input_scalar("a2", 0)
         # call classify function
         t.call("classify")
         # generate assembly and pass program arguments directly to venus
         t.execute(args=args)
 
         # compare the output file and
-        raise NotImplementedError("TODO")
-        # TODO
-        # compare the classification output with `check_stdout`
 
+        # TODO
+        t.check_file_output(out_file, ref_file)
+        # compare the classification output with `check_stdout`
+        t.check_stdout("2")
+        
+    def test_simple0_noprint(self):
+        t = self.make_test()
+        out_file = "outputs/test_basic_main/student0.bin"
+        ref_file = "outputs/test_basic_main/reference0.bin"
+        args = ["inputs/simple0/bin/m0.bin", "inputs/simple0/bin/m1.bin",
+                "inputs/simple0/bin/inputs/input0.bin", out_file]
+        t.input_scalar("a2", 88)
+        # call classify function
+        t.call("classify")
+        # generate assembly and pass program arguments directly to venus
+        t.execute(args=args)
+
+        # compare the output file and
+
+        # TODO
+        t.check_file_output(out_file, ref_file)
+        # compare the classification output with `check_stdout`
+        # should not print anything
+        t.check_stdout("")
     @classmethod
     def tearDownClass(cls):
         print_coverage("classify.s", verbose=False)
