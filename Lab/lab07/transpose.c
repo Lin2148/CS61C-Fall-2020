@@ -13,4 +13,20 @@ void transpose_naive(int n, int blocksize, int *dst, int *src) {
  * multiple of the block size. */
 void transpose_blocking(int n, int blocksize, int *dst, int *src) {
     // YOUR CODE HERE
+    for (int y = 0; y < n; y += blocksize)
+    {
+        for(int x = 0; x < n; x += blocksize)
+        {
+            for (int my = y; my < y + blocksize; my++)
+            {
+                for (int mx = x; mx < x + blocksize; mx++)
+                {
+                    if(mx < n && my < n){
+                        dst[my + mx * n] = src[mx + my * n];
+                    }
+                    
+                }
+            }
+        }
+    }
 }

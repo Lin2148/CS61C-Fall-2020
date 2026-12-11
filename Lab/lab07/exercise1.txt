@@ -1,24 +1,32 @@
 Scenario 1
-    1.
-    2.
-    3.
+    1. Because [step size] in bytes is exactly equal to [cache size] in bytes.
+    2. 0.0 
+    3. step size = 1 (> 1 hit rate is 0%) or option = 1
 
 Scenario 2
-    1.
-    2.
-    3.
+    1. 2 (1r 1w)
+    2. MHHH  
+    3. 1.0 
 
 Scenario 3
-    1.
-    2.
-    3.
-    4.
-    5.
+    1. 0.5 0.0 0.5
+    2. 32 accesses to L1 cache. 16 of them are missed.
+    3. 16 accesses to L2 cache.
+    4. Rep count ++
+    5. = = + =
 
 --- lines below are ignored by the AG ---
 
-Checkoff Question 1:
-Checkoff Question 2:
+Checkoff Question 1: 
+    1.2 Because in one loop, each access is mapped into same block, replace this block everytime
+Checkoff Question 2: 
+    1.3 Because when step size = 1 cache miss first then hit next times(Spatial Locality)
+        And option = 1  miss when read, but hit in write(Temporal Locality)
 Checkoff Question 3:
+    2.2 miss first r,load 16byte, hit w ,add+8, hit r, hit w 
 Checkoff Question 4:
+    2.3 Since loop 2, hit rate is 100 since we won't replace any block
 Checkoff Question 5:
+
+Checkoff Question 6:
+    3.4 When more loop, L1 will miss, but L2 can store all 128 byte of mem and will hit always

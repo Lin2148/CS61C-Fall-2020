@@ -1,20 +1,43 @@
 --- not autograded ---
 
 Part 1
-    blocksize = 20, n = 100: 
-    blocksize = 20, n = 1000: 
+    blocksize = 20, n = 100:
+        Testing naive transpose: 0.003 milliseconds
+        Testing transpose with blocking: 0.006 milliseconds
+    blocksize = 20, n = 1000:
+        Testing naive transpose: 1.176 milliseconds
+        Testing transpose with blocking: 1.211 milliseconds
     blocksize = 20, n = 2000: 
+        Testing naive transpose: 11.034 milliseconds
+        Testing transpose with blocking: 6.168 milliseconds
     blocksize = 20, n = 5000: 
-    blocksize = 20, n = 10000: 
+        Testing naive transpose: 191.038 milliseconds
+        Testing transpose with blocking: 31.559 milliseconds
+    blocksize = 20, n = 10000:
+        Testing naive transpose: 942.167 milliseconds
+        Testing transpose with blocking: 154.287 milliseconds
 
     Checkoff Question 1:
+        The blocking version is faster than the naive version for larger matrices.
     Checkoff Question 2:
-
+        Small matrix is fit in cache, so naive version is faster. Large matrix is not fit in cache, so blocking version is faster.
+        Also blocking version need extra loop and bound checking, so it is slower for small matrix.
 Part 2
     blocksize = 50, n = 10000:
+        Testing naive transpose: 958.73 milliseconds
+        Testing transpose with blocking: 168.393 milliseconds
     blocksize = 100, n = 10000:
+        Testing naive transpose: 941.068 milliseconds
+        Testing transpose with blocking: 170.219 milliseconds
     blocksize = 500, n = 10000:
+        Testing naive transpose: 1057.31 milliseconds
+        Testing transpose with blocking: 167.466 milliseconds
     blocksize = 1000, n = 10000:
+        Testing naive transpose: 912.32 milliseconds
+        Testing transpose with blocking: 189.472 milliseconds
     blocksize = 5000, n = 10000:
-
+        Testing naive transpose: 990.488 milliseconds
+        Testing transpose with blocking: 618.979 milliseconds    
     Checkoff Question 3:
+        Normally speedup will perform better with larger blocksize, until blocksize is too large and cannot fit in our cache, 
+        then the cache miss will occur and degenerate or even slower than the small blocksize performance.

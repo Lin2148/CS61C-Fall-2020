@@ -1,8 +1,21 @@
-1.
-2.
+1. jki, kji
+2. ikj, kij
 
 --- lines below are ignored by the AG ---
 
 Checkoff Question 1:
+    For inner loop, j and k is more opportunity to cache miss, so 2 type to put j k in the outer loop will get better perform.
 Checkoff Question 2:
+    Increamenting j in the innermost loop cause mem access to both C and B to jump by a large stride of N per iteration.
+    Result poor spatial locality.
 Checkoff Question 3:
+    Smaller stride of memory access in the innermost loop directly affect the perform of spatial locality and cache efficiency.
+    
+
+My matrixMul throughput:   Giga float operations per second (Gflop/s)
+ijk:    n = 1000, 3.003 Gflop/s
+ikj:    n = 1000, 0.858 Gflop/s
+jik:    n = 1000, 2.819 Gflop/s
+jki:    n = 1000, 15.574 Gflop/s
+kij:    n = 1000, 1.048 Gflop/s
+kji:    n = 1000, 11.553 Gflop/s
