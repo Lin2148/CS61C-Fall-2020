@@ -1,19 +1,42 @@
 Exercise 1:
-    1.
-    2.
-    3.
+    1. 32 word
+    2. 4 6 0 6 
+    3. No
 
 Exercise 2:
-    1.
+    1. 00, 20, 40, 60, 80, A0, C0, E0, 00, 20
 
 Exercise 3:
-    1.
-
+    1. P1~P4 stands for different process
+    
 --- lines below are ignored by the AG ---
 
 Exercise 1 Checkoff Questions:
-    1.
-    2.
+    Q1.
+        Explain the process by which we turn a virtual address into a physical address for the very first access (emphasizing on TLB Misses and Page Faults).
+    A1.
+        We divide the vir address to VPN and VPO (P+D), then check TLB base on VPN
+        first time TLB and Page Table are empty, cause a page fault(compulsory miss) 
+        OS dealt with page fault. Put data into phy mem, and update TLB and PT.
+        Now TLB have exist VPN, check the table get PPN(physical page number)
+    Q2. 
+        Why does the physical address only have 2 bits for the PPN while the virtual address has 3 bits for the VPN?
+    A2. 
+        Because we only have 4 physical pages, so we only need 2 bits to represent the physical page number.
+        The virtual address has 3 bits for the VPN because it can address more virtual pages than there are physical pages, allowing for a larger virtual address space.
+
+Exercise 3 Checkoff Questions:
+    Q3.
+        Write down a parameter which if changed by itself (while all other parameters stay the same) would result in ten TLB misses but fewer than ten page faults.
+    A3.
+        Physical memory size.
+        If the physical memory size is increased, more pages can be held in physical memory, reducing the number of page faults.
+        However, the TLB may still experience misses if the new pages are not in the TLB.
 
 Exercise 4 Checkoff Question:
-    1.
+    Q1.
+        Explain why there is a much higher percentage of TLB misses in this simulation
+    A1.
+        In this situation, we have dealing multiprogramming, which means that multiple processes are competing for the same TLB entries.
+        As a result, the TLB entries are frequently replaced.
+        Different process may have same VPN, but we have to check which process this VPN belongs to, so we have to check the process ID as well.
