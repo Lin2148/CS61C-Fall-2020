@@ -389,7 +389,7 @@ class TestClassify(TestCase):
         out_file = "outputs/test_basic_main/student0.bin"
         ref_file = "outputs/test_basic_main/reference0.bin"
         args = ["inputs/simple0/bin/m0.bin", "inputs/simple0/bin/m1.bin",
-                "inputs/simple0/bin/inputs/input0.bin", out_file]
+                "inputs/simple0/bin/inputs/input0.bin", out_file]  
         t.input_scalar("a2", 88)
         # call classify function
         t.call("classify")
@@ -403,6 +403,20 @@ class TestClassify(TestCase):
         # compare the classification output with `check_stdout`
         # should not print anything
         t.check_stdout("")
+
+    def test_simple0_argmiss(self):
+        t = self.make_test()
+        out_file = "outputs/test_basic_main/student0.bin"
+        ref_file = "outputs/test_basic_main/reference0.bin"
+        args = ["inputs/simple0/bin/m0.bin", "inputs/simple0/bin/m1.bin",
+                "inputs/simple0/bin/inputs/input0.bin"] #miss arg
+        t.input_scalar("a2", 89)
+        # call classify function
+        t.call("classify")
+        # generate assembly and pass program arguments directly to venus
+        t.execute(args=args, code=89)
+
+        
     @classmethod
     def tearDownClass(cls):
         print_coverage("classify.s", verbose=False)
@@ -425,3 +439,4 @@ class TestMain(TestCase):
 
     def test1(self):
         self.run_main("inputs/simple1/bin", "1", "1")
+

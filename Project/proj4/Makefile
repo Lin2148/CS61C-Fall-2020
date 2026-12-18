@@ -1,9 +1,10 @@
 CC = gcc
 CFLAGS = -g -Wall -std=c99 -fopenmp -mavx -mfma -pthread
 LDFLAGS = -fopenmp
-CUNIT = -L/home/ff/cs61c/cunit/install/lib -I/home/ff/cs61c/cunit/install/include -lcunit
-PYTHON = -I/usr/include/python3.6 -lpython3.6m
-
+#CUNIT = -L/home/ff/cs61c/cunit/install/lib -I/home/ff/cs61c/cunit/install/include -lcunit
+CUNIT = -I/usr/include -lcunit
+#PYTHON = -I/usr/include/python3.6 -lpython3.6m
+PYTHON = -I/usr/include/python3.12 -lpython3.12
 install:
 	if [ ! -f files.txt ]; then touch files.txt; fi
 	rm -rf build

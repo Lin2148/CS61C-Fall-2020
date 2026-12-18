@@ -294,11 +294,11 @@ end TCL_Generic;
       <a name="value" val="0x2"/>
       <a name="width" val="2"/>
     </comp>
-    <comp lib="0" loc="(1080,1480)" name="Tunnel">
+    <comp lib="0" loc="(1080,1460)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="B_type"/>
     </comp>
-    <comp lib="0" loc="(1080,1520)" name="Tunnel">
+    <comp lib="0" loc="(1080,1540)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="J_type"/>
     </comp>
@@ -317,6 +317,10 @@ end TCL_Generic;
       <a name="facing" val="east"/>
       <a name="label" val="func3"/>
       <a name="width" val="3"/>
+    </comp>
+    <comp lib="0" loc="(1090,1500)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="U_type_auipc"/>
     </comp>
     <comp lib="0" loc="(110,390)" name="Splitter">
       <a name="appear" val="center"/>
@@ -855,7 +859,9 @@ end TCL_Generic;
     <comp lib="1" loc="(1100,500)" name="OR Gate"/>
     <comp lib="1" loc="(1110,1230)" name="NOT Gate"/>
     <comp lib="1" loc="(1110,1270)" name="NOT Gate"/>
-    <comp lib="1" loc="(1180,1500)" name="OR Gate"/>
+    <comp lib="1" loc="(1180,1500)" name="OR Gate">
+      <a name="inputs" val="3"/>
+    </comp>
     <comp lib="1" loc="(1240,620)" name="OR Gate"/>
     <comp lib="1" loc="(1250,1240)" name="AND Gate"/>
     <comp lib="1" loc="(1340,1160)" name="OR Gate"/>
@@ -1040,9 +1046,14 @@ end TCL_Generic;
     <wire from="(1060,610)" to="(1100,610)"/>
     <wire from="(1060,640)" to="(1110,640)"/>
     <wire from="(1070,440)" to="(1100,440)"/>
-    <wire from="(1080,1480)" to="(1130,1480)"/>
-    <wire from="(1080,1520)" to="(1130,1520)"/>
+    <wire from="(1080,1460)" to="(1090,1460)"/>
+    <wire from="(1080,1540)" to="(1090,1540)"/>
     <wire from="(1080,900)" to="(1100,900)"/>
+    <wire from="(1090,1460)" to="(1090,1480)"/>
+    <wire from="(1090,1480)" to="(1130,1480)"/>
+    <wire from="(1090,1500)" to="(1130,1500)"/>
+    <wire from="(1090,1520)" to="(1090,1540)"/>
+    <wire from="(1090,1520)" to="(1130,1520)"/>
     <wire from="(1090,400)" to="(1090,420)"/>
     <wire from="(1090,420)" to="(1100,420)"/>
     <wire from="(110,580)" to="(170,580)"/>

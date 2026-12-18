@@ -1,0 +1,12 @@
+# PC = 0x00000000
+auipc t0, 0           # expect t0 = 0x00000000
+# PC = 0x00000004
+auipc t1, 1           # expect t1 = 0x00001004
+# PC = 0x00000008
+auipc t2, 0x12345     # expect t2 = 0x12345008
+# PC = 0x0000000c
+auipc s0, 0xfffff     # expect s0 = 0xfffff00c
+# PC = 0x00000010
+auipc s1, 0           # expect s1 = 0x00000010
+# PC = 0x00000014
+addi  a0, s1, 8       # expect a0 = 0x00000018
